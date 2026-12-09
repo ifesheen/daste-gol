@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دسته‌گل · Daste Gol — make a bouquet, send it to someone you love</title>
+<meta name="description" content="Pick your flowers, wrap them your way, write a note by hand and send the bouquet to someone you love.">
+<meta name="theme-color" content="#ee7ba4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><g fill='%23ff4f93'><circle cx='16' cy='7' r='6'/><circle cx='25' cy='14' r='6'/><circle cx='21' cy='24' r='6'/><circle cx='11' cy='24' r='6'/><circle cx='7' cy='14' r='6'/></g><circle cx='16' cy='16' r='5' fill='%23ffc928'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600..900,100,1&family=DM+Sans:opsz,wght@9..40,400..700&family=Caveat:wght@500&family=Lalezar&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 5.500 8 4s4 0 4 3c0-3 3-4.500 4-3s-1 3-4 3Z"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17v.100"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 3 10.500l7 3 3 7ZM10 13.500 21 3"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v8h14v-8"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1.200 1.200M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1.200-1.200"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19Z"/></symbol>
+</svg>
+
+<main id="viewport">
+  <div id="stage" class="booting">
+    <div id="scene" aria-hidden="true"></div>
+    <h1 id="logo" class="abs" aria-label="Daste Gol"></h1>
+
+    <button id="ready-btn" class="abs pill" type="button"><svg class="ico"><use href="#i-gift"/></svg>Ready-made</button>
+    <button id="help" class="abs pill" type="button"><svg class="ico"><use href="#i-help"/></svg>How it works</button>
+    <div id="skin" class="abs" role="group" aria-label="Artwork style">
+      <button type="button" data-skin="photo">Photo</button><button type="button" data-skin="code">Drawn</button>
+    </div>
+
+    <div id="shelf-tabs" class="abs" role="tablist" aria-label="Flower shelves"></div>
+    <div id="shop"></div>
+    <p id="hint" class="abs pill" role="status" aria-live="polite"></p>
+
+    <div id="register" class="abs off">
+      <img data-fixed="register" alt="">
+      <output id="total">$0.00</output>
+      <button id="send" type="button">SEND FLOWERS</button>
+    </div>
+
+    <div id="hurry" class="abs">
+      <div id="hurry-sign" class="sign"></div>
+      <button class="big-btn" type="button" data-ready><svg class="ico"><use href="#i-gift"/></svg>Pick a ready bouquet</button>
+    </div>
+    <div id="start-sign" class="abs sign"></div>
+
+    <div id="bouquet" class="abs bouquet" aria-label="Your bouquet"></div>
+    <button id="undo" class="abs pill" type="button"><svg class="ico"><use href="#i-undo"/></svg>Undo</button>
+
+    <section id="studio" class="abs" aria-label="Bouquet studio">
+      <div class="steps" role="tablist" aria-label="Steps"></div>
+      <div class="panes">
+        <div class="pane" data-step="wrap" role="tabpanel">
+          <h2>First, a wrap.</h2>
+          <div id="vessels" class="choice-row"></div>
+          <p class="label" id="paper-label"></p>
+          <div id="papers" class="swatches"></div>
+        </div>
+        <div class="pane" data-step="flowers" role="tabpanel">
+          <h2>Your flowers.</h2>
+          <p class="empty">Tap a bucket on the shelf to add a stem. Switch shelves for more flowers.</p>
+          <ul id="picked"></ul>
+        </div>
+        <div class="pane" data-step="ribbon" role="tabpanel">
+          <h2>Tie it up.</h2>
+          <div id="ribbons" class="ribbons"></div>
+        </div>
+        <div class="pane" data-step="note" role="tabpanel">
+          <h2>Add a card.</h2>
+          <div id="cards" class="cards"></div>
+        </div>
+        <div class="pane" data-step="send" role="tabpanel">
+          <h2>Ready to go.</h2>
+          <p id="summary"></p>
+          <button id="send-open" class="big-btn" type="button"><svg class="ico"><use href="#i-send"/></svg>Send it with love</button>
+          <button id="start-over" class="link" type="button">Start over</button>
+        </div>
+      </div>
+      <footer>
+        <span class="price"><small>Total</small><b id="studio-total">$0.00</b></span>
+        <button id="studio-undo" class="ghost-btn" type="button" aria-label="Undo"><svg class="ico"><use href="#i-undo"/></svg></button>
+        <button id="back" class="ghost-btn" type="button">Back</button>
+        <button id="next" class="next-btn" type="button">Next</button>
+      </footer>
+    </section>
+  </div>
+</main>
+<div id="sheet"></div>
+
+<dialog id="note-dialog" aria-labelledby="note-title">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+  <h2 id="note-title">Say it in your own words.</h2>
+  <p class="sub">Draw with your finger or mouse, or type below.</p>
+  <div class="card-wrap"><canvas id="card-canvas" width="1212" height="772" aria-label="Write your note here"></canvas></div>
+  <div class="pens">
+    <div id="inks" role="group" aria-label="Ink colour"></div>
+    <button id="undo-ink" class="link" type="button">Undo line</button>
+    <button id="clear-ink" class="link" type="button">Clear handwriting</button>
+  </div>
+  <label for="message">Your message</label>
+  <textarea id="message" rows="2" maxlength="90" placeholder="Thinking of you."></textarea>
+  <div class="row"><span class="sub">Handwriting wins over typed text.</span><button id="tuck" class="cta" type="button">Add to bouquet</button></div>
+</dialog>
+
+<dialog id="ready-dialog" aria-labelledby="ready-title">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+  <h2 id="ready-title">Ready-made, with love.</h2>
+  <p class="sub">Pick one, then change anything you like.</p>
+  <div id="presets"></div>
+</dialog>
+
+<dialog id="send-dialog" aria-labelledby="send-title">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+  <div class="preview"><div id="preview-bouquet" class="bouquet"></div></div>
+  <div class="send-side">
+    <h2 id="send-title">Who’s it for?</h2>
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" data-way="link" aria-selected="true">Send it online</button>
+      <button type="button" role="tab" data-way="door" aria-selected="false">Home delivery</button>
+    </div>
+
+    <div data-panel="link">
+      <div class="two">
+        <div><label for="to">Their name</label><input id="to" maxlength="30" autocomplete="off" placeholder="Sara"></div>
+        <div><label for="from">Your name</label><input id="from" maxlength="30" autocomplete="off" placeholder="Ali"></div>
+      </div>
+      <button id="share-picture" class="cta wide" type="button"><svg class="ico"><use href="#i-share"/></svg><span>Send the picture</span></button>
+      <button id="copy-link" class="cta wide alt" type="button"><svg class="ico"><use href="#i-link"/></svg><span>Copy the gift link</span></button>
+      <div class="apps">
+        <a id="via-wa" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a id="via-tg" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a id="via-mail">Email</a>
+      </div>
+      <input id="link-box" readonly aria-label="Gift link" hidden>
+      <button id="see-gift" class="link" type="button"><svg class="ico"><use href="#i-eye"/></svg>See what they’ll see</button>
+      <p id="local-note" class="warn" hidden>This site is only on your computer for now, so the link won’t open for anyone else yet. Send the picture instead.</p>
+      <p id="send-status" class="sub" role="status"></p>
+    </div>
+
+    <form data-panel="door" id="order" hidden>
+      <p class="sub">Just a preview: nothing is sent, charged or delivered.</p>
+      <label for="who">Recipient</label><input id="who" required autocomplete="off" placeholder="Their name">
+      <label for="where">Delivery address</label><input id="where" required autocomplete="off" placeholder="Street address">
+      <label for="when">Delivery</label>
+      <select id="when"><option>Today, 2pm – 5pm</option><option>Today, 5pm – 8pm</option><option>Tomorrow, 9am – 12pm</option></select>
+      <p class="sub">Includes $6 delivery</p>
+      <button class="cta wide" type="submit">Place preview order · <span id="grand"></span></button>
+    </form>
+    <div data-panel="done" hidden>
+      <h3>All set.</h3>
+      <p id="done-text"></p>
+      <p class="sub">It’s a preview, so no order was really placed.</p>
+      <button id="again" class="cta" type="button">Make another bouquet</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <button class="close" type="button" data-close aria-label="Close">×</button>
+  <h2 id="help-title">How it works</h2>
+  <ol>
+    <li><b>Choose a wrap.</b> Paper, glass vase, hat box or basket, in the colour you love.</li>
+    <li><b>Choose your flowers.</b> Four shelves, 24 kinds. Tap a bucket, or drag it to the counter.</li>
+    <li><b>Tie a ribbon.</b> It wraps your bouquet up.</li>
+    <li><b>Add a card.</b> Draw it by hand or type it.</li>
+    <li><b>Send it.</b> Share a picture or a gift link they can open.</li>
+  </ol>
+  <button class="cta" type="button" data-close>Let’s begin</button>
+</dialog>
+
+<section id="gift" hidden aria-live="polite">
+  <div class="gift-inner">
+    <div class="envelope">
+      <p class="eyebrow"><span class="brand-fa" lang="fa" dir="rtl">دسته‌گل</span> Daste Gol</p>
+      <h2 id="gift-title">A bouquet for you</h2>
+      <p id="gift-from"></p>
+      <button id="gift-open" class="big-btn" type="button"><svg class="ico"><use href="#i-gift"/></svg>Open it</button>
+    </div>
+    <div class="reveal" hidden>
+      <h2 id="reveal-title"></h2>
+      <div class="gift-stage"><div id="gift-bouquet" class="bouquet"></div></div>
+      <canvas id="gift-card" width="1212" height="772" aria-label="Their note"></canvas>
+      <p id="gift-sign"></p>
+      <div class="gift-actions">
+        <button id="send-back" class="cta" type="button">Make one to send back</button>
+        <button id="keep-picture" class="cta alt" type="button">Save the picture</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="glove" popover="manual" aria-hidden="true"><img alt=""></div>
+
+<script src="assets/sizes.js"></script>
+<script src="art.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="gift.js"></script>
+</body>
+</html>
