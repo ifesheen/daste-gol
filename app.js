@@ -1,4 +1,4 @@
-/* Daste Gol — the shop: shelves, bouquet, studio panel, note card, glove. */
+/* Daste Gol — the shop: shelves, bouquet, studio panel, note card. */
 (() => {
 'use strict';
 const P = window.Petal;
@@ -34,28 +34,18 @@ function undo() {
 }
 
 /* ------------------------------------------------------------- signs */
-function scallop(x, y, w, h, r) {
-  const nx = Math.max(2, Math.round(w / (r * 2))), ny = Math.max(2, Math.round(h / (r * 2)));
-  const sx = w / nx, sy = h / ny;
-  let d = `M${x} ${y}`;
-  for (let i = 0; i < nx; i++) d += `a${sx / 2} ${r * .75} 0 0 1 ${sx} 0`;
-  for (let i = 0; i < ny; i++) d += `a${r * .75} ${sy / 2} 0 0 1 0 ${sy}`;
-  for (let i = 0; i < nx; i++) d += `a${sx / 2} ${r * .75} 0 0 1 ${-sx} 0`;
-  for (let i = 0; i < ny; i++) d += `a${r * .75} ${sy / 2} 0 0 1 0 ${-sy}`;
-  return d + 'Z';
-}
 function signSVG(a, b) {
-  const boot = (x, f) => `<g transform="translate(${x} 78) scale(${f} 1)"><path d="M-3 0h6v11l8 3q4 4-1 6h-13z" fill="#ee6a1f"/></g>`;
-  return `<svg viewBox="0 0 180 100" role="img" aria-label="${a} ${b}">${boot(46, -1)}${boot(134, 1)}
-    <path d="${scallop(12, 12, 156, 66, 9)}" fill="#fbf3e6" stroke="#e88fa8" stroke-width="2.5"/>
-    <g fill="#8c2a22" text-anchor="middle" class="serif" font-size="23"><text x="90" y="41">${a}</text><text x="90" y="64">${b}</text></g></svg>`;
+  return `<svg viewBox="0 0 180 100" role="img" aria-label="${a} ${b}">
+    <rect x="11" y="11" width="160" height="72" fill="#111"/>
+    <rect x="4" y="4" width="160" height="72" fill="#ffe14d" stroke="#111" stroke-width="4"/>
+    <g fill="#111" text-anchor="middle" class="serif" font-size="23"><text x="84" y="37">${a}</text><text x="84" y="62">${b}</text></g></svg>`;
 }
 function logoSVG() {
   const word = `<g class="logo-fa" text-anchor="middle" direction="rtl" font-size="82">
-    <text x="145" y="90" fill="#b8301f" stroke="#b8301f" stroke-width="8" stroke-linejoin="round" transform="translate(2.5 4)">دسته‌گل</text>
-    <text x="145" y="90" fill="#ffd23f" stroke="#d8452a" stroke-width="3" paint-order="stroke">دسته‌گل</text></g>`;
-  return `<svg viewBox="0 0 290 152"><rect x="1" y="1" width="288" height="150" rx="3" fill="#a9a49a"/><rect x="5" y="5" width="280" height="142" fill="#e9e6de"/><rect x="9" y="9" width="272" height="134" fill="#f3eee2"/>
-    ${word}<text x="145" y="131" text-anchor="middle" class="serif logo-en" font-size="21" fill="#8c2a22">DASTE GOL</text></svg>`;
+    <text x="145" y="92" fill="#111" stroke="#111" stroke-width="10" stroke-linejoin="miter">دسته‌گل</text>
+    <text x="145" y="92" fill="#ff4fa3" stroke="#ff4fa3" stroke-width="2">دسته‌گل</text></g>`;
+  return `<svg viewBox="0 0 290 152"><rect x="1" y="1" width="288" height="150" fill="#fffaf0" stroke="#111" stroke-width="4"/>
+    ${word}<text x="145" y="131" text-anchor="middle" class="serif logo-en" font-size="21" fill="#111">DASTE GOL</text></svg>`;
 }
 $('#logo').innerHTML = logoSVG();
 $('#start-sign').innerHTML = signSVG('Wrap it', 'your way.');
@@ -232,7 +222,7 @@ function placeShelf() {
     const { b, tag } = bucketOf(id);
     const [sw, sh] = window.SIZES[`bucket-${id}`];
     const h = tall ? 156 : 180, w = sw * h / sh;
-    const cx = tall ? 128 + (i % 3) * 232 : [300, 475, 650, 825, 1000, 1175][i] * k;
+    const cx = tall ? W / 2 + (i % 3 - 1) * 232 : [300, 475, 650, 825, 1000, 1175][i] * k;
     const base = tall ? (i < 3 ? 372 : 600) : 462;
     place(b, cx - w / 2, base - h, w, h);
     place(tag, cx - (tall ? 108 : 68), tall ? base + 4 : 470, tall ? 216 : 136, tall ? 58 : 42);
@@ -243,8 +233,9 @@ function layout() {
   const vw = innerWidth, vh = innerHeight;
   const tall = vw / vh < 1.05;
   const sheet = tall ? Math.round(Math.min(340, Math.max(280, vh * .4))) : 0;
-  const W = tall ? 720 : Math.min(1760, Math.max(1380, 900 * vw / vh));
   const H = tall ? 1040 : 900;
+  // tall screens: the stage is as wide as the screen allows, so nothing is left floating at the edges
+  const W = tall ? Math.max(720, Math.round(vw * H / (vh - sheet))) : Math.min(1760, Math.max(1380, 900 * vw / vh));
   const s = Math.min(vw / W, (vh - sheet) / H);
   Object.assign(view, { W, H, s, tall });
 
@@ -282,10 +273,10 @@ function layout() {
     place($('#undo'), W / 2 - 50, 858, 100, 32);
     place(studio, W - 482, 534, 462, 356);
   } else {
-    place($('#logo'), 250, 14, 220, 115);
+    place($('#logo'), W / 2 - 110, 14, 220, 115);
     place($('#ready-btn'), 14, 20, 214, 56);
-    place($('#help'), 492, 20, 214, 56);
-    place($('#skin'), 492, 84, 214);
+    place($('#help'), W - 228, 20, 214, 56);
+    place($('#skin'), W - 228, 84, 214);
     place($('#shelf-tabs'), W / 2, 142);
     place($('#hint'), W / 2, 670);
     place($('#start-sign'), W / 2 - 140, 760, 280, 156);
@@ -650,54 +641,13 @@ function applySkin(next) {
   $$('img[data-art]').forEach(i => P.setArt(i, i.dataset.art));
   $$('img[data-fixed]').forEach(i => P.setArt(i, i.dataset.fixed));
   $$('#skin button').forEach(b => b.setAttribute('aria-pressed', b.dataset.skin === P.skin));
-  setGlove(glovePose, true);
 }
 $$('#skin button').forEach(b => b.addEventListener('click', () => applySkin(b.dataset.skin)));
-
-/* ------------------------------------------------------------- the white glove */
-const glove = $('#glove'), gloveImg = glove.firstElementChild;
-const POSES = { point: [.03, .03], pinch: [.05, .08], pen: [.012, .745] };   // hotspot inside each picture
-let glovePose = 'point';
-const pointer = { x: -200, y: -200 }, hand = { x: -200, y: -200 };
-
-function setGlove(pose, force) {
-  if (pose === glovePose && !force) return;
-  glovePose = pose;
-  gloveImg.src = P.plainURL(`hand-${pose}`);
-  glove.style.width = pose === 'pen' ? '120px' : '72px';
-}
-function trackGlove(e) {
-  if (e.pointerType !== 'mouse') { document.body.classList.remove('has-glove'); return; }
-  document.body.classList.add('has-glove');
-  pointer.x = e.clientX; pointer.y = e.clientY;
-  const t = e.target instanceof Element ? e.target : null;
-  const onCard = t === cardCanvas || !!stroke;
-  setGlove(onCard ? 'pen' : e.buttons ? 'pinch' : 'point');
-  glove.classList.toggle('hide', !!t?.matches('input,textarea,select'));
-}
-// re-opening the popover puts the glove back on top of a newly opened dialog
-function liftGlove() {
-  if (!glove.showPopover) return;
-  if (glove.matches(':popover-open')) glove.hidePopover();
-  glove.showPopover();
-}
-['pointermove', 'pointerdown', 'pointerup'].forEach(t => addEventListener(t, trackGlove, true));
-document.documentElement.addEventListener('pointerleave', () => glove.classList.add('hide'));
-liftGlove();
-
-(function follow() {
-  const ease = reduced || stroke ? 1 : .42;
-  hand.x += (pointer.x - hand.x) * ease;
-  hand.y += (pointer.y - hand.y) * ease;
-  const [hx, hy] = POSES[glovePose];
-  glove.style.transform = `translate(${hand.x - glove.offsetWidth * hx}px, ${hand.y - glove.offsetHeight * hy}px)`;
-  requestAnimationFrame(follow);
-})();
 
 /* ------------------------------------------------------------- go */
 window.Shop = {
   get state() { return state; },
-  reset, openDialog, sparkle, liftGlove,
+  reset, openDialog, sparkle,
 };
 
 addEventListener('resize', layout);
